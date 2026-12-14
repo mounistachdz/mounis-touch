@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#713c4b"><meta name="description" content="Accès rapide à l'administration sécurisée Mouni's Touch.">
+<link rel="manifest" href="./admin-manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/mounis-admin-192.png"><link rel="icon" href="./icons/mounis-admin-192.png">
+<title>Mouni's Touch — Admin</title>
+<style>
+:root{--wine:#713c4b;--wine2:#4b2733;--gold:#c29a68;--cream:#f8f1ed;--ink:#382b30;--muted:#806f74;--line:#eadbd7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0%,#fff 0,#f8f1ed 50%,#eeded9 100%);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;display:grid;place-items:center;padding:22px}
+main{width:min(100%,540px);border:1px solid #fff;border-radius:28px;background:#ffffffdb;box-shadow:0 24px 70px #4b27331c;padding:clamp(24px,5vw,42px);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}.mark{width:62px;height:62px;border-radius:19px;background:linear-gradient(145deg,var(--wine),var(--wine2));color:#fff;display:grid;place-items:center;font:700 23px Georgia,serif;box-shadow:0 10px 25px #713c4b33}.brand b{display:block;font:700 23px Georgia,serif;color:var(--wine2)}.brand small{color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-size:9px}
+h1{font:700 clamp(26px,5vw,34px)/1.18 Georgia,serif;margin:0 0 10px;color:var(--wine2)}p{color:var(--muted);margin:0 0 18px}
+.actions{display:grid;gap:10px;margin:22px 0 14px}button,a.action{border:0;text-decoration:none;cursor:pointer;border-radius:14px;padding:14px 17px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .18s,box-shadow .18s,background .18s}
+.primary{background:var(--wine);color:#fff;box-shadow:0 10px 22px #713c4b30}.secondary{background:#fff;color:var(--wine);border:1px solid var(--line)!important}
+button:hover,a.action:hover{transform:translateY(-2px);box-shadow:0 12px 24px #713c4b1b}button:active,a.action:active{transform:scale(.985)}button:disabled{opacity:.5;cursor:not-allowed}
+.install-note{padding:14px;border-radius:14px;background:#f8efeb;border:1px solid var(--line);font-size:12px;color:#735d64;margin-top:16px}
+.status{display:inline-flex;gap:7px;align-items:center;font-size:11px;color:var(--muted);margin-top:10px}.dot{width:7px;height:7px;border-radius:50%;background:#bc9868}
+footer{text-align:center;font-size:10px;color:#9b858b;margin-top:24px}
+@media(max-width:480px){body{padding:14px}main{border-radius:22px}.brand b{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><div class="mark">MT</div><div><b>Mouni's Touch</b><small>Centre de gestion</small></div></div>
+  <h1>Votre administration, à portée de main.</h1>
+  <p>Installez cet accès sur votre téléphone ou votre ordinateur pour retrouver rapidement le panneau d'administration sécurisé.</p>
+  <div class="actions">
+    <button id="installBtn" class="primary" type="button" hidden>＋ Installer l’application</button>
+    <a class="action secondary" href="https://script.google.com/macros/s/AKfycbz62MovUC4iSmK3GQuQhjxeVxWp3Vm6nnAH4ofek8gFkDyUvylTCIBUkDnQXztXlIuO/exec?page=admin" target="_blank" rel="noopener">Ouvrir l’administration sécurisée ↗</a>
+  </div>
+  <div class="install-note" id="installNote">Sur Chrome ou Edge, utilisez « Installer l’application ». Sur iPhone/iPad, ouvrez Partager puis « Sur l’écran d’accueil ».</div>
+  <div class="status"><span class="dot"></span><span id="statusText">Préparation de l’installation…</span></div>
+  <footer>Connexion Internet nécessaire pour gérer les commandes et synchroniser Google Sheets.</footer>
+</main>
+<script>
+let deferredPrompt=null;
+const installBtn=document.getElementById('installBtn');
+const statusText=document.getElementById('statusText');
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;installBtn.hidden=false;statusText.textContent='Installation disponible sur cet appareil.';});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;installBtn.hidden=true;statusText.textContent='Mouni’s Touch Admin est installée.';});
+installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;installBtn.disabled=true;try{deferredPrompt.prompt();await deferredPrompt.userChoice;}catch(error){statusText.textContent='Utilisez le menu du navigateur pour installer.';}finally{deferredPrompt=null;installBtn.disabled=false;installBtn.hidden=true;}});
+if(window.matchMedia('(display-mode: standalone)').matches)statusText.textContent='Application ouverte en mode installé.';
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./admin-sw.js').then(()=>{if(!deferredPrompt)statusText.textContent='Page installable prête.';}).catch(()=>statusText.textContent='Installation disponible après publication HTTPS.'));
+</script>
+</body></html>

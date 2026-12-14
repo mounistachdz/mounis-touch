@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#68152d">
+  <meta name="description" content="Découvrez les créations sucrées, salées et personnalisées de Mouni's Touch. Commandes directes, livraison ou retrait.">
+  <title>Mouni's Touch — Premium Storefront 2.7.6 R49</title>
+  <link id="siteFavicon" rel="icon">
+  <link rel="stylesheet" href="style.css?v=2.7.6-r49-smart-experience-b">
+</head>
+<body data-theme="day">
+<div id="localPreviewNotice" class="local-preview-notice hidden" role="status">Aperçu local : l’envoi des commandes est désactivé. Le catalogue reste consultable.</div>
+<div class="announcement-bar"><span class="announcement-dot"></span> Des créations faites avec amour, pour vos plus beaux moments <span class="announcement-star">✦</span></div>
+<header class="topbar">
+  <div class="brand-cluster">
+    <button type="button" id="storefrontMenuToggle" class="storefront-menu-toggle" aria-label="Ouvrir la navigation" aria-controls="storefrontNav" aria-expanded="false" title="Ouvrir la navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="#" aria-label="Mouni’s Touch"><img class="brand-logo hidden" data-brand-logo alt="Logo Mouni’s Touch"><span class="brand-fallback" data-brand-fallback><span class="brand-mark">MT</span><span><b>Mouni's Touch</b><small>Le goût de la créativité</small></span></span></a>
+  </div>
+  <div class="head-actions">
+    <button type="button" class="theme-toggle-icon storefront-theme-toggle" data-storefront-theme-toggle aria-label="Activer le mode nuit" title="Activer le mode nuit" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+      <button id="langBtn" class="lang-icon-btn" type="button" aria-label="Passer en arabe" title="Passer en arabe">AR</button>
+    <button id="cartOpen" class="cart-btn" type="button" aria-label="Ouvrir le panier" title="Ouvrir le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg><b id="cartCount">0</b><span id="cartHeaderTotal" class="cart-header-total">0 DA</span></button>
+  </div>
+</header>
+<div id="storefrontNavBackdrop" class="storefront-nav-backdrop" aria-hidden="true"></div>
+<nav id="storefrontNav" class="storefront-glass-sidebar" aria-label="Navigation principale" aria-hidden="false">
+  <div class="storefront-sidebar-head">
+    <div><span class="storefront-sidebar-kicker">MOUNI’S TOUCH</span><strong>Explorer la boutique</strong></div>
+    <button type="button" id="storefrontNavClose" class="storefront-nav-close" aria-label="Fermer la navigation">×</button>
+  </div>
+  <div class="storefront-sidebar-group-label">DÉCOUVRIR</div>
+  <a class="storefront-nav-link" href="#nos-produits" data-storefront-page="products" data-nav-key="products" aria-current="page" title="Découvrir nos produits">
+    <span class="storefront-nav-icon" aria-hidden="true">✦</span><span class="storefront-nav-copy"><b>Découvrir nos produits</b><small>Tout notre univers gourmand</small></span>
+  </a>
+  <a class="storefront-nav-link hidden" href="#homePopularProductsSection" data-storefront-jump="homePopularProductsSection" data-nav-key="popular" title="Les plus populaires">
+    <span class="storefront-nav-icon" aria-hidden="true">★</span><span class="storefront-nav-copy"><b>Les plus populaires</b><small>Les créations préférées</small></span>
+  </a>
+  <a class="storefront-nav-link hidden" href="#homeOfferSection" data-storefront-jump="homeOfferSection" data-nav-key="offers" title="Offres du moment">
+    <span class="storefront-nav-icon" aria-hidden="true">％</span><span class="storefront-nav-copy"><b>Offres du moment</b><small>Promotions disponibles</small></span>
+  </a>
+  <a class="storefront-nav-link hidden" href="#menus-formules" data-storefront-page="formulas" data-nav-key="combos" title="Box, formules & menus">
+    <span class="storefront-nav-icon" aria-hidden="true">▣</span><span class="storefront-nav-copy"><b>Box, formules &amp; menus</b><small>Assortiments et formules</small></span>
+  </a>
+  <a class="storefront-nav-link" href="#menus-digitaux" data-storefront-page="digital" data-nav-key="digital" title="Menus digitaux">
+    <span class="storefront-nav-icon" aria-hidden="true">☷</span><span class="storefront-nav-copy"><b>Menus digitaux</b><small>Nos sélections thématiques</small></span>
+  </a>
+  <div class="storefront-sidebar-divider"></div>
+  <div class="storefront-sidebar-group-label">À VOTRE SERVICE</div>
+  <a class="storefront-nav-link storefront-nav-quote" href="#commande" data-storefront-action="quote" data-nav-key="quote" title="Demander un devis">
+    <span class="storefront-nav-icon" aria-hidden="true">✉</span><span class="storefront-nav-copy"><b>Demander un devis</b><small>Votre événement sur mesure</small></span>
+  </a>
+  <a class="storefront-nav-link" href="#avis-clients" data-storefront-page="reviews" data-nav-key="reviews" title="Avis clients">
+    <span class="storefront-nav-icon" aria-hidden="true">♡</span><span class="storefront-nav-copy"><b>Avis clients</b><small>Leurs expériences</small></span>
+  </a>
+  <a class="storefront-nav-link" href="#comment-commander" data-storefront-action="help" data-nav-key="help" title="Comment commander ?">
+    <span class="storefront-nav-icon" aria-hidden="true">?</span><span class="storefront-nav-copy"><b>Comment commander ?</b><small>Les étapes en quelques mots</small></span>
+  </a>
+  <a class="storefront-nav-link" href="#contact" data-nav-key="contact" title="Contact & informations">
+    <span class="storefront-nav-icon" aria-hidden="true">⌖</span><span class="storefront-nav-copy"><b>Contact &amp; informations</b><small>Réseaux et informations boutique</small></span>
+  </a>
+  <div class="storefront-sidebar-footer"><span class="storefront-sidebar-footer-mark">MT</span><span>Le goût de la créativité</span></div>
+</nav>
+<dialog id="howToOrderDialog" class="storefront-help-dialog" aria-labelledby="howToOrderTitle">
+  <form method="dialog"><button class="storefront-help-close" aria-label="Fermer">×</button></form>
+  <span class="eyebrow">MOUNI’S TOUCH</span>
+  <h2 id="howToOrderTitle">Comment commander ?</h2>
+  <ol class="storefront-help-steps">
+    <li><b>Découvrez les créations</b><span>Parcourez les catégories, les formules et les menus digitaux.</span></li>
+    <li><b>Personnalisez votre sélection</b><span>Ouvrez un produit, choisissez les variantes, suppléments et quantités.</span></li>
+    <li><b>Ajoutez au panier</b><span>Vérifiez votre sélection et le total estimé.</span></li>
+    <li><b>Envoyez votre commande</b><span>Renseignez vos coordonnées, le mode de réception et la date souhaitée.</span></li>
+    <li><b>Attendez la confirmation</b><span>L’équipe Mouni’s Touch vous contacte pour confirmer la commande. Aucun paiement en ligne n’est effectué.</span></li>
+  </ol>
+  <button type="button" class="primary-btn storefront-help-done" id="howToOrderDone">Compris</button>
+</dialog>
+<main>
+  <section class="hero hero-home" aria-labelledby="homeHeroTitle">
+    <div class="hero-photo-stage" aria-hidden="true">
+      <img id="heroMainPhoto" class="hero-main-photo" alt="" fetchpriority="high">
+      <span class="hero-photo-shade"></span>
+      <span class="hero-photo-card hero-photo-card-sweet"><img id="heroSweetPhoto" alt="" loading="lazy"></span>
+      <span class="hero-photo-card hero-photo-card-savory"><img id="heroSavoryPhoto" alt="" loading="lazy"></span>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="eyebrow">FAIT AVEC AMOUR • PENSÉ AVEC CRÉATIVITÉ</span>
+      <h1 id="homeHeroTitle" data-i18n="heroTitle">La gourmandise<br><em>pour vos plus beaux moments.</em></h1>
+      <p data-i18n="heroText">Des créations salées et sucrées préparées avec soin.</p>
+      <a class="primary-btn" href="#nos-produits" data-i18n="discover">Découvrir nos produits <span aria-hidden="true">→</span></a>
+      <div class="hero-note"><span aria-hidden="true">✦</span> Créations gourmandes <i></i> Pour vos événements</div>
+    </div>
+  </section>
+
+  <section class="section storefront-page" id="nos-produits" aria-labelledby="productsTitle">
+    <div class="section-heading home-categories-heading">
+      <div><span class="eyebrow">TROUVEZ VOTRE GOURMANDISE</span><h2 id="productsTitle">Explorez nos créations</h2><span class="section-rule"></span></div>
+      <p class="products-intro">Des créations à savourer et à partager.</p>
+    </div>
+    <div id="productBrowseArea">
+      <div class="home-category-caption">
+        <button type="button" id="browseCategoriesButton" class="home-category-caption-trigger" aria-label="Parcourir les catégories et afficher les créations" aria-controls="productCategoryChooser productBrowseAllGrid">
+          <span class="eyebrow" data-i18n="browseCategories">PARCOURIR PAR CATÉGORIE</span><span class="home-category-caption-arrow" aria-hidden="true">↗</span>
+        </button>
+        <span data-i18n="chooseUniverse">Choisissez votre univers gourmand</span>
+      </div>
+      <div id="productCategoryChooser" class="product-category-chooser" role="group" aria-label="Choisir une catégorie de produits"></div>
+      <nav class="quick-browse" id="homeQuickBrowse" aria-label="Accès rapide">
+        <span class="quick-browse-label">Accès rapide</span>
+        <button type="button" data-home-jump="homePopularProductsSection">★ Populaires</button>
+        <button type="button" data-home-jump="homeFeaturedProductsSection">✦ Coups de cœur</button>
+        <button type="button" data-home-jump="homeCombosSection">▣ Box &amp; menus</button>
+        <button type="button" data-home-jump="homeOfferSection">％ Promo</button>
+        <button type="button" data-home-page="digital">☷ Menu digital</button>
+      </nav>
+      <section id="productBrowseAll" class="product-browse-all" aria-labelledby="productBrowseAllTitle">
+        <div class="product-rail-heading">
+          <div><span class="eyebrow" id="productBrowseEyebrow">NOS CRÉATIONS SALÉES</span><h3 id="productBrowseAllTitle">Nos créations salées</h3><p id="productBrowseStatus" class="catalog-status" aria-live="polite">Chargement des créations salées…</p></div>
+          
+        </div>
+        <div class="product-browse-all-controls">
+          <label class="catalog-search compact-catalog-search"><span class="sr-only">Rechercher dans cette catégorie</span><span aria-hidden="true">⌕</span><input id="productBrowseSearch" type="search" placeholder="Rechercher…" autocomplete="off"></label>
+          <label class="catalog-sort product-browse-sort"><span>Trier par</span><select id="productBrowseSort"><option value="featured">Sélection</option><option value="name">Nom A–Z</option><option value="priceAsc">Prix croissant</option><option value="priceDesc">Prix décroissant</option><option value="bestSelling">Meilleures ventes</option></select></label>
+        </div>
+        <div id="productBrowseViewport" class="product-browse-viewport" aria-label="Catalogue des créations">
+          <div id="productBrowseAllGrid" class="product-category-products" aria-live="polite"></div>
+        </div>
+        <div id="productBrowseLoadMore" class="catalog-load-more hidden" aria-live="polite">
+          <span id="productBrowseLoadMoreStatus">Chargement progressif des articles…</span>
+          <button type="button" id="productBrowseLoadMoreButton" class="small-btn">Afficher plus de créations</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="home-collection hidden" id="homePopularProductsSection" aria-labelledby="homePopularTitle">
+      <div class="home-collection-heading"><div><span class="eyebrow">LES CRÉATIONS LES PLUS COMMANDÉES</span><h2 id="homePopularTitle">Les plus populaires</h2></div><span class="home-section-mark">★</span></div>
+      <div class="home-product-grid" id="homePopularProducts"></div>
+    </section>
+
+    <section class="home-collection hidden" id="homeFeaturedProductsSection" aria-labelledby="homeFeaturedTitle">
+      <div class="home-collection-heading"><div><span class="eyebrow">SÉLECTION DE LA MAISON</span><h2 id="homeFeaturedTitle">Nos coups de cœur</h2></div><span class="home-section-mark">✦</span></div>
+      <div class="home-product-grid" id="homeFeaturedProducts"></div>
+    </section>
+
+    <section class="home-offer-section hidden" id="homeOfferSection" aria-labelledby="homeOfferTitle">
+      <div class="home-collection-heading"><div><span class="eyebrow">UNE BONNE OCCASION DE SE FAIRE PLAISIR</span><h2 id="homeOfferTitle">Offres du moment</h2></div><span class="home-section-mark">％</span></div>
+      <div id="promotionBanner" class="promotion-banner hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="home-combos-section hidden" id="homeCombosSection" aria-labelledby="homeCombosTitle">
+      <div class="home-collection-heading"><div><span class="eyebrow">À PARTAGER EN FAMILLE OU ENTRE AMIS</span><h2 id="homeCombosTitle">Box, formules &amp; menus</h2></div><a href="#menus-formules" data-storefront-page="formulas" class="home-see-all">Voir les formules <span aria-hidden="true">→</span></a></div>
+      <div id="homeComboGrid" class="home-product-grid"></div>
+      <div class="home-combos-links"><a href="#menus-formules" data-storefront-page="formulas">Toutes les Box &amp; formules</a></div>
+    </section>
+
+    <section class="home-collection home-digital-selections hidden" id="homeDigitalSelectionsSection" aria-labelledby="homeDigitalSelectionsTitle">
+      <div class="home-collection-heading">
+        <div><span class="eyebrow">NOS SÉLECTIONS THÉMATIQUES</span><h2 id="homeDigitalSelectionsTitle">Menus digitaux</h2></div>
+        <a href="#menus-digitaux" data-storefront-page="digital" class="home-see-all">Voir tous les menus <span aria-hidden="true">→</span></a>
+      </div>
+      <div id="homeDigitalMenuGrid" class="home-digital-menu-grid"></div>
+    </section>
+  </section>
+
+  <section class="section storefront-page hidden" id="boutique" aria-labelledby="formulasTitle">
+    <span id="menus-formules" class="storefront-anchor" aria-hidden="true"></span>
+    <div class="section-heading"><div><span class="eyebrow">NOS OFFRES À LA CARTE</span><h2 id="formulasTitle">Menus &amp; formules</h2><span class="section-rule"></span></div><p>Choisissez votre Box, votre assortiment ou votre création préférée.</p></div>
+    <div class="catalog-content-layout">
+      <div class="catalog-content-main">
+        <div class="catalog-tools">
+          <label class="catalog-search"><span class="sr-only">Rechercher un produit</span><span aria-hidden="true">⌕</span><input id="productSearch" type="search" placeholder="Rechercher une création…" autocomplete="off"></label>
+          <label class="catalog-sort"><span>Trier par</span><select id="sortProducts"><option value="featured">Sélection</option><option value="name">Nom A–Z</option><option value="priceAsc">Prix croissant</option><option value="priceDesc">Prix décroissant</option><option value="bestSelling">Meilleures ventes</option></select></label>
+        </div>
+        <div class="catalog-filter-panel" aria-label="Catégories des menus et formules">
+          <span class="catalog-filter-title">Choisissez une catégorie</span>
+          <div class="filters formula-category-tabs" id="formulaFilters" role="group" aria-label="Filtrer les formules">
+            <button class="filter active" data-formula-cat="all" type="button" aria-pressed="true">Tout</button>
+            <button class="filter" data-formula-cat="savory" type="button" aria-pressed="false">Box salées</button>
+            <button class="filter" data-formula-cat="sweet" type="button" aria-pressed="false">Box sucrées</button>
+            <button class="filter" data-formula-cat="cakes" type="button" aria-pressed="false">Gâteaux</button>
+            <button class="filter" data-formula-cat="mixed" type="button" aria-pressed="false">Box mixtes</button>
+            <button class="filter favorites-filter" id="favoritesToggle" type="button" aria-pressed="false">♡ Mes favoris</button>
+          </div>
+        </div>
+        <div class="catalog-slider-row"><span>Nos menus &amp; formules disponibles</span><div class="carousel-nav" aria-label="Navigation des formules"><button type="button" data-slider-target="productGrid" data-slider-direction="-1" aria-label="Précédent">‹</button><button type="button" data-slider-target="productGrid" data-slider-direction="1" aria-label="Suivant">›</button></div></div>
+        <p id="productStatus" class="catalog-status" aria-live="polite">Chargement du catalogue…</p>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="custom-band quote-band" id="commande">
+    <div><span class="eyebrow">VOTRE ÉVÉNEMENT, NOTRE SAVOIR-FAIRE</span><h2>Demander un devis personnalisé</h2><p>Remplissez les informations souhaitées ci-dessous pour recevoir rapidement une proposition adaptée.</p></div>
+    <button class="outline-btn" id="customOrderToggle" type="button" aria-controls="orderForm" aria-expanded="false">Demander un devis personnalisé</button>
+  </section>
+
+  <section class="section order-section hidden" id="orderForm" aria-labelledby="quoteFormTitle">
+    <div class="section-heading"><div><span class="eyebrow">VOTRE PROJET</span><h2 id="quoteFormTitle">Demander un devis personnalisé</h2><p class="quote-intro">Décrivez votre événement et vos envies : notre atelier vous préparera une proposition adaptée.</p></div></div>
+    <form id="customForm" class="custom-form quote-form">
+      <label><span>Nom &amp; Prénom</span><input name="name" required autocomplete="name" maxlength="120" placeholder="Votre nom et prénom"></label>
+      <label><span>Téléphone / WhatsApp</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="05 xx xx xx xx" aria-describedby="customPhoneHelp"><small id="customPhoneHelp" class="field-help">Numéro algérien : 05, 06 ou 07.</small></label>
+      <label><span>Type d'événement</span><select name="eventType" id="quoteEventType" required><option value="">Choisir le type d'événement</option><option>Mariage / Fiançailles</option><option>Anniversaire</option><option>Baptême / Naissance</option><option>Réception Pro</option><option>Autre réception</option></select></label>
+      <label><span>Précision (facultatif)</span><input name="otherEventType" maxlength="120" placeholder="Précisez votre événement si nécessaire"></label>
+      <label><span>Date souhaitée</span><input name="date" id="quoteDate" type="date" aria-describedby="quoteDateHelp"><small id="quoteDateHelp" class="field-help">Facultatif — la date sera confirmée par notre équipe.</small></label>
+      <label><span>Invités estimés</span><input name="guests" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="Ex. 80"></label>
+      <fieldset class="quote-formulas full">
+        <legend>Formule souhaitée</legend>
+        <div class="quote-formula-options">
+          <label><input type="checkbox" name="formula" value="Buffet Sucré"><span>Buffet Sucré</span></label>
+          <label><input type="checkbox" name="formula" value="Buffet Salé"><span>Buffet Salé</span></label>
+          <label><input type="checkbox" name="formula" value="Mixte Cocktail"><span>Mixte Cocktail</span></label>
+          <label><input type="checkbox" name="formula" value="Pièce Montée"><span>Pièce Montée</span></label>
+        </div>
+        <small class="field-help">Vous pouvez sélectionner plusieurs formules. Sans sélection, l'atelier vous conseillera.</small>
+      </fieldset>
+      <label class="full"><span>Thème, couleurs ou envies particulières</span><textarea name="details" rows="4" maxlength="750" placeholder="Décrivez votre thème, vos couleurs, vos goûts ou toute envie particulière…"></textarea></label>
+      <button class="primary-btn full" type="submit">Générer ma demande de devis</button>
+      <p class="form-note full" id="quoteFormNote">Générez votre récapitulatif, puis copiez-le ou envoyez votre demande directement à Mouni’s Touch.</p>
+    </form>
+    <section id="quotePreview" class="quote-preview hidden" aria-labelledby="quotePreviewTitle">
+      <div class="quote-preview-heading"><div><span class="eyebrow">RÉCAPITULATIF</span><h3 id="quotePreviewTitle">Demande de devis prête !</h3><p>Vous pouvez copier ce récapitulatif ou l'envoyer directement à la boutique.</p></div><span class="quote-preview-mark" aria-hidden="true">✓</span></div>
+      <pre id="quoteRecapText" class="quote-recap-text"></pre>
+      <div class="quote-preview-actions"><button type="button" class="outline-btn" id="copyQuoteBtn">Copier le récapitulatif</button><button type="button" class="primary-btn" id="sendQuoteBtn">Envoyer ma demande</button></div>
+      <p id="quoteSubmitStatus" class="quote-submit-status" role="status" aria-live="polite"></p>
+    </section>
+  </section>
+
+
+  <section class="section storefront-page reviews-page hidden" id="avis-clients" aria-labelledby="reviewsPageTitle">
+    <div class="section-heading">
+      <div><span class="eyebrow">VOS MOTS NOUS TOUCHENT</span><h2 id="reviewsPageTitle">Avis clients</h2><span class="section-rule"></span></div>
+      <p>Découvrez les expériences partagées par nos clients.</p>
+    </div>
+    <div class="review-page-actions">
+      <p>Votre expérience compte pour nous.</p>
+      <button class="primary-btn" id="openReviewForm" type="button" aria-expanded="false" aria-controls="reviewFormPanel">Donner mon avis</button>
+    </div>
+    <section class="reviews-section hidden" id="reviewsSection" aria-labelledby="reviewsTitle">
+      <div class="section-heading">
+        <div><span class="eyebrow">VOS TÉMOIGNAGES</span><h2 id="reviewsTitle">Ils nous font confiance</h2><span class="section-rule"></span></div>
+      </div>
+      <div id="reviewsSummary" class="reviews-summary" aria-live="polite"></div>
+      <div id="reviewsGrid" class="reviews-grid"></div>
+    </section>
+    <div id="reviewsEmptyState" class="empty catalog-empty">Aucun avis publié pour le moment. Soyez le premier à partager votre expérience.</div>
+    <section class="review-form-panel hidden" id="reviewFormPanel" aria-labelledby="reviewSubmitTitle">
+      <div class="review-form-panel-heading"><div><span class="eyebrow">PARTAGEZ VOTRE EXPÉRIENCE</span><h3 id="reviewSubmitTitle">Votre avis nous intéresse</h3></div><button class="outline-btn" id="closeReviewForm" type="button">Fermer</button></div>
+      <form id="publicReviewForm" class="review-submit-form review-form-card">
+        <label>Votre nom ou pseudonyme<input name="name" id="reviewName" required maxlength="100" autocomplete="name" placeholder="Nom ou pseudonyme"></label>
+        <label>Votre note
+          <select name="rating" id="reviewRating" required><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Très bien</option><option value="3">★★★☆☆ — Bien</option><option value="2">★★☆☆☆ — Moyen</option><option value="1">★☆☆☆☆ — À améliorer</option></select>
+        </label>
+        <label class="full">Votre commentaire<textarea name="comment" id="reviewComment" required maxlength="1200" rows="4" placeholder="Racontez-nous votre expérience…"></textarea></label>
+        <p id="reviewSubmitMsg" class="form-note" aria-live="polite">Votre avis sera examiné par notre équipe avant sa publication.</p>
+        <button class="primary-btn" type="submit" id="submitReviewBtn">Envoyer mon avis</button>
+      </form>
+    </section>
+    <p id="reviewFeedbackNotice" class="form-note review-feedback-notice" aria-live="polite"></p>
+  </section>
+
+
+  <section class="section storefront-page hidden" id="menus-digitaux" aria-labelledby="digitalMenusTitle">
+    <div class="section-heading digital-menu-heading"><div><span class="eyebrow digital-theme-kicker">NOS SÉLECTIONS THÉMATIQUES</span><h2 id="digitalMenusTitle">Menus digitaux</h2><span class="section-rule"></span></div><p>Ouvrez un menu spécial pour découvrir les articles qui le composent.</p></div>
+    <div id="digitalMenusArea" class="digital-special-menus" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="contact"><a class="brand" href="#" aria-label="Mouni’s Touch"><img class="brand-logo hidden" data-brand-logo alt="Logo Mouni’s Touch"><span class="brand-fallback" data-brand-fallback><span class="brand-mark">MT</span><span><b>Mouni's Touch</b><small>Le goût de la créativité</small></span></span></a><div id="socialLinks" class="social-links hidden" aria-label="Suivez Mouni’s Touch"></div><a class="footer-review-link" id="footerReviewLink" href="#avis-clients" data-storefront-page="reviews">Avis clients</a><p>© <span id="year"></span> Mouni's Touch</p></footer>
+
+<button type="button" id="backToTop" class="back-to-top" aria-label="Retour en haut" title="Retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Panier">
+  <div class="drawer-head"><h2 data-i18n="yourBasket">Votre panier</h2><button id="cartClose" class="close-btn">×</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-bottom"><div class="cart-bottom-actions"><button class="text-action" type="button" id="clearCart">Vider le panier</button></div>
+    <div class="promo-entry" id="promoEntry"><label for="promoCodeInput">Code promotionnel</label><div><input id="promoCodeInput" type="text" autocomplete="off" placeholder="Saisir un code"><button type="button" id="applyPromoBtn">Appliquer</button></div><small id="promoFeedback" aria-live="polite"></small></div>
+    <div class="total-line"><span data-i18n="estimatedTotal">Total estimé</span><b id="cartTotal">0 DA</b></div>
+    <p class="form-note">La quantité minimale et les lots sont définis pour chaque article. Votre panier reste enregistré sur cet appareil.</p>
+    <button class="primary-btn full-btn" type="button" id="checkoutStart">Passer la commande</button>
+    <p class="form-note" data-i18n="priceNote">Prix et disponibilité à confirmer.</p>
+  </div>
+</aside>
+
+<div class="modal-wrap" id="productModal" aria-hidden="true"><div class="modal"><button class="close-btn modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+<div class="image-lightbox" id="imageLightbox" aria-hidden="true" role="dialog" aria-label="Photo agrandie du produit">
+  <button type="button" class="lightbox-close" id="imageLightboxClose" aria-label="Fermer">×</button>
+  <button type="button" class="lightbox-nav lightbox-prev" id="imageLightboxPrev" aria-label="Photo précédente">‹</button>
+  <img id="imageLightboxPhoto" src="" alt="Photo agrandie">
+  <button type="button" class="lightbox-nav lightbox-next" id="imageLightboxNext" aria-label="Photo suivante">›</button>
+</div>
+
+<div class="modal-wrap" id="checkoutModal" aria-hidden="true">
+  <div class="modal checkout-modal">
+    <button class="close-btn modal-close" id="checkoutClose" aria-label="Fermer">×</button>
+    <div class="checkout-steps" id="checkoutSteps"><span class="step active" id="stepBadge1">1. Vos informations</span><span class="step" id="stepBadge2">2. Vérification</span></div>
+    <section id="checkoutStepOne">
+      <span class="eyebrow">ÉTAPE 1</span><h2>Passer la commande</h2>
+      <p class="form-note">Renseignez les informations nécessaires. Aucun compte ni e-mail client n'est demandé.</p>
+      <form id="checkoutForm" class="checkout-form">
+        <label>Votre nom<input name="name" required maxlength="120" autocomplete="name" placeholder="Nom et prénom"></label>
+        <label>Téléphone<input name="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="05 xx xx xx xx" aria-describedby="checkoutPhoneHelp"><small id="checkoutPhoneHelp" class="field-help">Numéro algérien obligatoire : 05, 06 ou 07.</small></label>
+        <label>Mode de réception<select name="deliveryMode" id="checkoutDeliveryMode"><option value="delivery">Livraison</option><option value="pickup">Moi-même</option></select></label>
+        <div class="checkout-location-grid" id="checkoutDeliveryFields">
+          <label>Adresse de livraison<input name="address" id="checkoutAddress" required maxlength="500" placeholder="Adresse, quartier, rue et repère..."></label>
+        </div>
+        <label class="full">Date et heure souhaitées<input name="datetime" id="checkoutDateTime" type="datetime-local" required><small class="date-capacity-status" id="checkoutDateCapacityStatus" role="status" aria-live="polite">Choisissez une date pour vérifier la disponibilité.</small></label>
+        <label class="full">Remarques<textarea name="notes" rows="2" maxlength="1500" placeholder="Informations complémentaires (facultatif)..."></textarea></label>
+        <button class="primary-btn full-btn" type="submit">Finaliser ma commande</button>
+      </form>
+    </section>
+    <section id="checkoutStepTwo" class="hidden">
+      <span class="eyebrow">ÉTAPE 2</span><h2>Vérifier et confirmer</h2>
+      <p class="form-note">Vérifiez les articles, les coordonnées et le montant avant l'envoi définitif.</p>
+      <div id="orderReview" class="order-review"></div>
+      <p id="checkoutSubmitMsg" class="form-note" aria-live="polite"></p>
+      <div class="review-actions"><button class="outline-btn" id="backToCheckout" type="button">Modifier</button><button class="primary-btn" id="confirmOrderButton" type="button">Confirmer ma commande</button></div>
+    </section>
+    <section id="checkoutSuccess" class="hidden checkout-success" aria-live="polite">
+      <div class="checkout-success-icon">✓</div>
+      <span class="eyebrow">COMMANDE ENREGISTRÉE</span>
+      <h2>Merci pour votre commande !</h2>
+      <p class="checkout-confirmation-note">Votre commande a été enregistrée sur le site. Notre équipe vous contactera pour la confirmer. Aucun paiement en ligne n'est effectué.</p>
+      <strong id="confirmedOrderReference" class="confirmed-order-reference"></strong>
+      <div class="receipt-actions">
+        <button class="primary-btn" id="downloadReceiptBtn" type="button"><span aria-hidden="true">↓</span> Télécharger Bon</button>
+        <button class="outline-btn" id="printReceiptBtn" type="button"><span aria-hidden="true">▣</span> Imprimer Bon</button>
+      </div>
+      <p id="receiptDownloadMsg" class="form-note"></p>
+      <button class="outline-btn full-btn" id="finishCheckoutBtn" type="button">Terminer</button>
+    </section>
+  </div>
+</div>
+<script src="qr.js?v=2.7.6"></script>
+<script src="receipt.js?v=2.7.6"></script>
+<script src="app.js?v=2.7.6-r49-smart-experience-b"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administration — Mouni's Touch 2.7.6</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f8f3ef;color:#443239;font:16px/1.6 Arial,sans-serif}
+    main{max-width:560px;padding:28px;border:1px solid #e6d9d3;border-radius:18px;background:#fff;box-shadow:0 12px 40px #40272d12}
+    h1{margin-top:0;font-size:24px}p{color:#6d5d61}a{color:#8a4e5b;font-weight:700}
+  </style>
+</head>
+<body>
+  <main id="adminLaunch"><h1>Administration — Mouni's Touch</h1><p>Ouverture de l'administration…</p><a id="adminLink" href="https://script.google.com/macros/s/AKfycbz62MovUC4iSmK3GQuQhjxeVxWp3Vm6nnAH4ofek8gFkDyUvylTCIBUkDnQXztXlIuO/exec?page=admin">Cliquez ici si la page ne s'ouvre pas.</a></main>
+  <script>
+    (function(){
+      const localHosts=['localhost','127.0.0.1','::1'];
+      const target='https://script.google.com/macros/s/AKfycbz62MovUC4iSmK3GQuQhjxeVxWp3Vm6nnAH4ofek8gFkDyUvylTCIBUkDnQXztXlIuO/exec?page=admin';
+      if(localHosts.includes(location.hostname)){
+        document.getElementById('adminLaunch').innerHTML='<h1>Aperçu local — Administration</h1><p>La boutique est consultable en local, mais le panneau d’administration est hébergé dans Google Apps Script. Pour éviter d’ouvrir par erreur l’administration de production, cette page ne redirige pas depuis localhost.</p><p>Pour tester l’administration sans risque, utilisez une copie de test du projet Apps Script et une feuille Google Sheets de test.</p><a href="./index.html">Retour à la boutique</a>';
+        return;
+      }
+      document.getElementById('adminLink').href=target;
+      window.location.replace(target);
+    })();
+  </script>
+</body>
+</html>

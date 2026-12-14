@@ -1,0 +1,18 @@
+{
+  "id": "./admin-pwa.html",
+  "name": "Mouni's Touch — Administration",
+  "short_name": "MT Admin",
+  "description": "Accès rapide à l'administration sécurisée Mouni's Touch.",
+  "lang": "fr",
+  "start_url": "./admin-pwa.html?source=installed",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f1ed",
+  "theme_color": "#713c4b",
+  "orientation": "any",
+  "icons": [
+    {"src":"./icons/mounis-admin-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icons/mounis-admin-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./icons/mounis-admin-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
